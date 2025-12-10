@@ -1,0 +1,10 @@
+{
+    "name": "arezoo74kh/project",
+    "description": "A simple todo list project (whith ajax,php and mysql)",
+    "type": "project",
+    "license": "MIT",
+    "minimum-stability": "stable",
+    "require": {
+        "hekmatinasser/verta": "^8.5"
+    }
+}
