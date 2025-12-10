@@ -3,5 +3,5 @@ $database_config = (object)[
     'host' => 'localhost',
     'user' => 'root',
     'pass' => '',
-    'db' => 'taskManagkjjker'
+    'db' => 'taskManager'
 ];
