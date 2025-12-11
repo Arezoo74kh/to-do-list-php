@@ -10,6 +10,7 @@ body {
   font-family: "Open Sans";
   font-size: 14px;
   font-smoothing: antialiased;
+
 }
 
 .page {
@@ -25,6 +26,16 @@ body {
   -moz-box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.4);
   -webkit-box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.4);
   box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.4);
+}
+a.remove{
+  text-decoration-line: none;
+  color:red;
+  float:right;
+  padding-right:8px;
+  font-weight: 200;
+}
+a.remove:hover{
+  font-weight: 700;
 }
 
 .pageHeader {
@@ -221,6 +232,7 @@ body {
   list-style: none;
   border-top: 1px solid #AAA;
 }
+
 .main .view .content .list ul li.checked {
   background-color: #F0F4F5;
 }
@@ -267,3 +279,4 @@ body {
 .clear {
   clear: both;
 }
+

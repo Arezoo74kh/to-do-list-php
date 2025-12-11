@@ -10,4 +10,5 @@ try {
     diePage('Connection failed:' . $e->getMessage());
 }
 
-
+include "libs/lib-auth.php";
+include "libs/lib-folders.php";

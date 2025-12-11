@@ -22,13 +22,20 @@
         </div>
       </div>
       <div class="menu">
-        <div class="title">Navigation</div>
+        <div class="title">Folders</div>
         <ul>
-          <li> <i class="fa fa-home"></i>Home</li>
-          <li><i class="fa fa-signal"></i>Activity</li>
-          <li class="active"> <i class="fa fa-tasks"></i>Manage Tasks</li>
-          <li> <i class="fa fa-envelope"></i>Messages</li>
+          <?php foreach($folders as $folder):?>
+          <li>
+          <a style="text-decoration-line: none; color:#54B9CD" href="?folder_id=<?= $folder->id ?>"><i class="fa fa-folder"></i><?= $folder->name ?></a>
+          <a class = "remove" style="" href="?delete_folder=<?= $folder->id ?>">x</a>
+          </li>
+          <?php endforeach; ?>
+          <li class="active"> <i class="fa fa-folder"></i>Folder</li>
         </ul>
+      </div>
+      <div>
+        <input type="text" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186); width: 65%; margin-left:3%; " id="newFolderInput" placeholder="Add New Folder"/>
+        <button id="newFolderBtn" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186);">+</button>
       </div>
     </div>
     <div class="view">
