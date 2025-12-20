@@ -1,4 +1,4 @@
-<?php
+<?php defined('BASE_PATH') or die ("Permision Denied!");
 
 function addFolders($folder_name){
     global $pdo;
