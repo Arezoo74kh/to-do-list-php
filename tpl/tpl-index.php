@@ -23,7 +23,7 @@
       </div>
       <div class="menu">
         <div class="title">Folders</div>
-        <ul>
+        <ul class="folders">
           <?php foreach($folders as $folder):?>
           <li>
           <a style="text-decoration-line: none; color:#54B9CD" href="?folder_id=<?= $folder->id ?>"><i class="fa fa-folder"></i><?= $folder->name ?></a>
@@ -34,8 +34,8 @@
         </ul>
       </div>
       <div>
-        <input type="text" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186); width: 65%; margin-left:3%; " id="newFolderInput" placeholder="Add New Folder"/>
-        <button id="newFolderBtn" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186);">+</button>
+        <input type="text" id="addFolderInput" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186); width: 65%; margin-left:3%; " id="newFolderInput" placeholder="Add New Folder"/>
+        <button class="clickable" id="addFolderBtn" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186);">+</button>
       </div>
     </div>
     <div class="view">
@@ -79,7 +79,25 @@
   </div>
 </div>
     <script src='//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script><script  src="assets/js/script.js"></script>
-
+    <script>
+      $(document).ready(function(){
+        $('#addFolderBtn').click(function(){
+          var input = $('#addFolderInput');
+          $.ajax({
+            url : "process/ajax-handler.php",
+            method : "post",
+            data : {action : "addFolder",folderName: input.val()},
+            success : function(response){
+              if(response == '1'){
+                $(' <li><a style="font-size: 13px;text-decoration-line: none; color:#54B9CD" href="#"><i class="fa fa-folder">'+input.val()+'</i></a>').appendTo('ul.folders');
+              }else{
+                  alert(response);
+              }
+            }
+          });
+        });
+      });
+    </script>
   </body>
   
 </html>

@@ -9,8 +9,6 @@ body {
   margin: 0px;
   font-family: "Open Sans";
   font-size: 14px;
-  font-smoothing: antialiased;
-
 }
 
 .page {
@@ -36,6 +34,11 @@ a.remove{
 }
 a.remove:hover{
   font-weight: 700;
+}
+
+.clickable:hover {
+  cursor: pointer;
+  opacity: 0.5;;
 }
 
 .pageHeader {
