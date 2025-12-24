@@ -10,14 +10,25 @@ if(!isset($_POST['action']) || empty($_POST['action'])){
 
 switch($_POST['action']){
     case "addFolder" :
-        if(!isset($_POST['folderName']) || strlen($_POST['folderName']) < 3){
+        $folderName = $_POST['folderName'];
+        if(!isset($folderName) || strlen($folderName) < 3){
             echo "نام فولدر باید بزرگ تر از 2 حرف باشد!";
             die();
         }
-        echo addFolders($_POST['folderName']);
+        echo addFolder($folderName);
     break;
     case "addTask" :
-        // var_dump($_POST);
+        $folderId = $_POST['folderId'];
+        $taskTitle = $_POST['taskTitle'];
+        if(empty($folderId)){
+            echo "فولدر را انتخاب کنید!";
+            die();
+        }
+        if(!isset($taskTitle) || strlen($taskTitle) < 3){
+            echo "عنوان تسک باید بزرگ تر از 2 حرف باشد!";
+            die();
+        }
+        echo addTask($taskTitle,$folderId);
     break;
     default:
         diePage("Invalid Action!");

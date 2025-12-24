@@ -90,6 +90,25 @@
             }
           });
         });
+
+        $('#addTaskInput').on('keypress' , function(e){
+          e.stopPropagation();
+          if(e.which == 13){
+          $.ajax({
+            url : "process/ajax-handler.php",
+            method : "post",
+            data : {action : "addTask",folderId: <?= isset($_GET['folder_id']) ? $_GET['folder_id'] : null ?> ,taskTitle: $('#addTaskInput').val()},
+            success : function(response){
+              if(response == '1'){
+                  location.reload();
+              }else{
+                  alert(response);
+              }
+            }
+          });
+          }
+        });
+        $('#addTaskInput').focus();
       });
     </script>
   </body>

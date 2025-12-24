@@ -1,6 +1,6 @@
 <?php defined('BASE_PATH') or die ("Permision Denied!");
 
-function addFolders($folder_name){
+function addFolder($folder_name){
     global $pdo;
     $current_user_id = getCurrentUserId();
     $sql = "INSERT INTO folders (name,user_id) VALUES (:folder_name,:user_id);";
@@ -24,6 +24,15 @@ function deleteFolder($folder_id){
     $sql = "delete from folders where id = $folder_id";
     $stmt = $pdo->prepare($sql);
     $stmt->execute();
+    return $stmt->rowCount();
+}
+
+function addTask($taskTitle,$folderId){
+    global $pdo;
+    $current_user_id = getCurrentUserId();
+    $sql = "INSERT INTO tasks (title,user_id,folder_id) VALUES (:title,:user_id,:folder_id);";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':title'=>$taskTitle,':user_id'=>$current_user_id, ':folder_id'=>$folderId]);
     return $stmt->rowCount();
 }
 
