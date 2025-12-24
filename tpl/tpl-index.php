@@ -24,13 +24,15 @@
       <div class="menu">
         <div class="title">Folders</div>
         <ul class="folders">
-          <?php foreach($folders as $folder):?>
-          <li>
-          <a style="text-decoration-line: none; color:#54B9CD" href="?folder_id=<?= $folder->id ?>"><i class="fa fa-folder"></i><?= $folder->name ?></a>
-          <a class = "remove" style="" href="?delete_folder=<?= $folder->id ?>">x</a>
+          <li class="<?= isset($_GET['folder_id']) ? '' : 'active';?>"><i class="fa fa-folder"></i>All Folders</li>
+          <?php foreach($folders as $folder):?> 
+            <?php $isActive = isset($_GET['folder_id']) && $_GET['folder_id'] == $folder->id; ?>
+          <li class="<?= $isActive ? 'active' : '' ;?>">
+          <a href="?folder_id=<?= $folder->id ?>" style="text-decoration-line: none;color : <?= $isActive ? '#79BC46' : '#54B9CD' ?>;">
+            <i class="fa fa-folder"></i><?= $folder->name ?></a>
+          <a class = "remove" href="?delete_folder=<?= $folder->id ?>" onclick="return confirm('Are you sure to delete this item?\n <?= $folder->name ?>');">x</a>
           </li>
           <?php endforeach; ?>
-          <li class="active"> <i class="fa fa-folder"></i>Folder</li>
         </ul>
       </div>
       <div>
@@ -40,38 +42,30 @@
     </div>
     <div class="view">
       <div class="viewHeader">
-        <div class="title">Manage Tasks</div>
+        <div class="title" style="width: 50%;">
+        <input type="text" id="addTaskInput" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186); width: 100%; margin-left:3%;line-height:30px " placeholder="Add New Task" data-listener-added_f798b2e9="true">
+        </div>
         <div class="functions">
           <div class="button active">Add New Task</div>
           <div class="button">Completed</div>
-          <div class="button inverz"><i class="fa fa-trash-o"></i></div>
         </div>
       </div>
       <div class="content">
         <div class="list">
           <div class="title">Today</div>
           <ul>
-            <li class="checked"><i class="fa fa-check-square-o"></i><span>Update team page</span>
+            <?php if (sizeof($tasks) > 0):?>
+            <?php foreach($tasks as $task):?>
+            <li class="<?= $task->is_done ? 'checked' : ''; ?>">
+              <i class="fa <?= $task->is_done ? 'fa-check-square-o' : 'fa-square-o'; ?>"></i><span><?= $task->title ?></span>
+              <a class = "remove" href="?delete_task=<?= $task->id ?>" onclick="return confirm('Are you sure to delete this item?/n <?= $task->name ?>');">x</a>
               <div class="info">
-                <div class="button green">In progress</div><span>Complete by 25/04/2014</span>
+                <span style="padding-right:12px;font-size:11px">Created_At <?= $task->created_at ?></span>
               </div>
-            </li>
-            <li><i class="fa fa-square-o"></i><span>Design a new logo</span>
-              <div class="info">
-                <div class="button">Pending</div><span>Complete by 10/04/2014</span>
-              </div>
-            </li>
-            <li><i class="fa fa-square-o"></i><span>Find a front end developer</span>
-              <div class="info"></div>
-            </li>
-          </ul>
-        </div>
-        <div class="list">
-          <div class="title">Tomorrow</div>
-          <ul>
-            <li><i class="fa fa-square-o"></i><span>Find front end developer</span>
-              <div class="info"></div>
-            </li>
+            <?php endforeach; ?>
+            <?php else: ?> 
+            <li>No Task Here...</li>
+            <?php endif; ?>
           </ul>
         </div>
       </div>
@@ -89,7 +83,7 @@
             data : {action : "addFolder",folderName: input.val()},
             success : function(response){
               if(response == '1'){
-                $(' <li><a style="font-size: 13px;text-decoration-line: none; color:#54B9CD" href="#"><i class="fa fa-folder">'+input.val()+'</i></a>').appendTo('ul.folders');
+                  location.reload();
               }else{
                   alert(response);
               }
