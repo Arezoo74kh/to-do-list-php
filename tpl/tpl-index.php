@@ -97,7 +97,7 @@
           $.ajax({
             url : "process/ajax-handler.php",
             method : "post",
-            data : {action : "addTask",folderId: <?= isset($_GET['folder_id']) ? $_GET['folder_id'] : null ?> ,taskTitle: $('#addTaskInput').val()},
+            data : {action : "addTask",folderId: <?= $_GET['folder_id'] ?? 0 ?> ,taskTitle: $('#addTaskInput').val()},
             success : function(response){
               if(response == '1'){
                   location.reload();
