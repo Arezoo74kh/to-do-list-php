@@ -24,13 +24,14 @@
       <div class="menu">
         <div class="title">Folders</div>
         <ul class="folders">
-          <li class="<?= isset($_GET['folder_id']) ? '' : 'active';?>"><i class="fa fa-folder"></i>All Folders</li>
+          <li class="<?= isset($_GET['folder_id']) ? '' : 'active';?>">
+          <a href="<?= site_url() ?>" style="text-decoration-line: none;"><i class="fa fa-folder"></i>All Folders</li></a>
           <?php foreach($folders as $folder):?> 
             <?php $isActive = isset($_GET['folder_id']) && $_GET['folder_id'] == $folder->id; ?>
           <li class="<?= $isActive ? 'active' : '' ;?>">
-          <a href="?folder_id=<?= $folder->id ?>" style="text-decoration-line: none;color : <?= $isActive ? '#79BC46' : '#54B9CD' ?>;">
+          <a href="<?= site_url("?folder_id= $folder->id") ?>" style="text-decoration-line: none;color : <?= $isActive ? '#79BC46' : '#54B9CD' ?>;">
             <i class="fa fa-folder"></i><?= $folder->name ?></a>
-          <a class = "remove" href="?delete_folder=<?= $folder->id ?>" onclick="return confirm('Are you sure to delete this item?\n <?= $folder->name ?>');">x</a>
+          <a class = "remove" href="<?= site_url("?delete_folder=$folder->id") ?>" onclick="return confirm('Are you sure to delete this item?\n <?= $folder->name ?>');">x</a>
           </li>
           <?php endforeach; ?>
         </ul>
@@ -57,7 +58,7 @@
             <?php if (sizeof($tasks) > 0):?>
             <?php foreach($tasks as $task):?>
             <li class="<?= $task->is_done ? 'checked' : ''; ?>">
-              <i class="fa <?= $task->is_done ? 'fa-check-square-o' : 'fa-square-o'; ?>"></i><span><?= $task->title ?></span>
+              <i data-taskId="<?= $task->id ?>" class=" isDone clickable fa <?= $task->is_done ? 'fa-check-square-o' : 'fa-square-o'; ?>"></i><span><?= $task->title ?></span>
               <a class = "remove" href="?delete_task=<?= $task->id ?>" onclick="return confirm('Are you sure to delete this item?/n <?= $task->name ?>');">x</a>
               <div class="info">
                 <span style="padding-right:12px;font-size:11px">Created_At <?= $task->created_at ?></span>
@@ -75,6 +76,23 @@
     <script src='//cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js'></script><script  src="assets/js/script.js"></script>
     <script>
       $(document).ready(function(){
+
+         $('.isDone').click(function(){
+          var tid = $(this).attr('data-taskId');
+          $.ajax({
+            url : "process/ajax-handler.php",
+            method : "post",
+            data : {action : "doneSwitch",taskId: tid},
+            success : function(response){
+              if(response == '1'){
+                  location.reload();
+              }else{
+                  alert(response);
+              }
+            }
+          });
+        });
+
         $('#addFolderBtn').click(function(){
           var input = $('#addFolderInput');
           $.ajax({

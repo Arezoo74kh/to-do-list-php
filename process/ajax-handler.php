@@ -30,6 +30,14 @@ switch($_POST['action']){
         }
         echo addTask($taskTitle,$folderId);
     break;
+    case "doneSwitch" :
+        $taskId = $_POST['taskId'];
+        if(!isset($taskId) || !is_numeric($taskId)){
+            echo "آیدی تسک معتبر نیست!";
+            die();
+        }
+        echo doneSwitch($taskId);
+    break;
     default:
         diePage("Invalid Action!");
 }

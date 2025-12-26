@@ -58,3 +58,12 @@ function deleteTask($task_id){
     $stmt->execute();
     return $stmt->rowCount();
 }
+
+function doneSwitch($task_id){
+    global $pdo;
+    $current_user_id = getCurrentUserId();
+    $sql = "update tasks set is_done = 1 - is_done where user_id = :userId and id = :taskId";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':taskId'=>$task_id,':userId'=>$current_user_id]);
+    return $stmt->rowCount();
+}
