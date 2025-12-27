@@ -12,15 +12,13 @@
   <div class="page">
   <div class="pageHeader">
     <div class="title">Dashboard</div>
-    <div class="userPanel"><i class="fa fa-chevron-down"></i><span class="username">John Doe </span><img src="https://s3.amazonaws.com/uifaces/faces/twitter/kolage/73.jpg" width="40" height="40"/></div>
+    <div class="userPanel">
+    <a href="<?= site_url("?logout=1") ?>"><i class="fa fa-sign-out clickable"></i></a>
+    <span class="username"><?= $user->name ?? 'Unknown' ?></span>
+    <img src="<?= $user->image; ?>" width="40" height="40"/></div>
   </div>
   <div class="main">
     <div class="nav">
-      <div class="searchbox">
-        <div><i class="fa fa-search"></i>
-          <input type="search" placeholder="Search"/>
-        </div>
-      </div>
       <div class="menu">
         <div class="title">Folders</div>
         <ul class="folders">
@@ -45,10 +43,6 @@
       <div class="viewHeader">
         <div class="title" style="width: 50%;">
         <input type="text" id="addTaskInput" style="padding: 3px 10px; border-radius: 3px; border: 1px solid rgb(187, 186, 186); width: 100%; margin-left:3%;line-height:30px " placeholder="Add New Task" data-listener-added_f798b2e9="true">
-        </div>
-        <div class="functions">
-          <div class="button active">Add New Task</div>
-          <div class="button">Completed</div>
         </div>
       </div>
       <div class="content">

@@ -1,12 +1,14 @@
 <?php defined('BASE_PATH') or die ("Permision Denied!");
 
 function getCurrentUserId(){
-    //get login user id
-    return 1;
+    return getLoggedInUser()->id ?? null;
 }
 
 function isLoggedIn(){
-    return false;
+    return isset($_SESSION['login']) ? true : false;
+}
+function getLoggedInUser(){
+    return $_SESSION['login'] ?? null;
 }
 
 function register($userData){
@@ -18,6 +20,28 @@ function register($userData){
     return $stmt->rowCount() ? true : false;
 }
 
-function login(){
-    return 1;
+function getUserByEmail($email){
+    global $pdo;
+    $sql = "select * from users where email = :email";
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([':email' => $email]);
+    $records = $stmt->fetchAll(PDO::FETCH_OBJ);
+    return $records[0] ?? null;
+}
+function logout(){
+    unset($_SESSION['login']);
+}
+
+function login($email,$pass){ 
+    $user = getUserByEmail($email);
+    if(is_null($user)){
+        return false;
+    }
+    if(password_verify($pass,$user->password)){
+        //login is successful
+        $user->image = "https://www.gravatar.com/avatar/" . md5( strtolower( trim($user->email)));
+        $_SESSION['login'] = $user;
+        return true;
+    }
+    return false;
 }
